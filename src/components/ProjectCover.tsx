@@ -49,7 +49,7 @@ interface ProjectCoverProps {
 }
 
 /**
- * Cover generatif bergaya blueprint: monokrom + satu aksen oranye.
+ * Cover generatif bergaya blueprint: monokrom + satu aksen merah.
  * Tidak memakai screenshot palsu maupun foto stok.
  */
 export const ProjectCover: React.FC<ProjectCoverProps> = ({
@@ -91,9 +91,9 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
           <Icon
             size={38}
             strokeWidth={1}
-            className="text-[#ff5a2b]/70 transition-transform duration-700 group-hover:scale-110"
+            className="text-accent/70 transition-transform duration-700 group-hover:scale-110"
           />
-          <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-[#ff5a2b]" />
+          <span className="absolute -top-1 left-1/2 h-1.5 w-1.5 -translate-x-1/2 rotate-45 bg-accent" />
         </div>
       </div>
 
@@ -103,11 +103,11 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
 
       <div className="absolute left-4 top-4 flex flex-wrap items-center gap-2">
         <span className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#c9c4bc]">
-          <span className="h-1 w-1 rounded-full bg-[#ff5a2b]" aria-hidden />
+          <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
           {tag}
         </span>
         {featured && (
-          <span className="border border-[#ff5a2b]/30 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-[#ff5a2b]">
+          <span className="border border-accent/30 px-1.5 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.16em] text-accent">
             Flagship
           </span>
         )}
@@ -115,7 +115,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
 
       <div className="absolute inset-x-4 bottom-4">
         <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.18em] text-[#8c8781]">
-          <span className="h-px w-4 bg-[#ff5a2b]/70 transition-all duration-500 group-hover:w-8" />
+          <span className="h-px w-4 bg-accent/70 transition-all duration-500 group-hover:w-8" />
           <span className="truncate">{cover.label}</span>
         </div>
         <div className="mt-3 flex items-center gap-1.5" aria-hidden>
@@ -123,7 +123,7 @@ export const ProjectCover: React.FC<ProjectCoverProps> = ({
           <span className="h-px flex-1 bg-white/10" />
           <span className="h-1 w-1 rounded-full bg-[#57534c]" />
           <span className="h-px flex-1 bg-white/10" />
-          <span className="h-1 w-1 rounded-full bg-[#ff5a2b]/80" />
+          <span className="h-1 w-1 rounded-full bg-accent/80" />
         </div>
       </div>
     </div>

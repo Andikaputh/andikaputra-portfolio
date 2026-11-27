@@ -97,8 +97,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
           <div>
             <Reveal>
               <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
-                <span className="text-[#ff5a2b]">05</span>
-                <span aria-hidden className="h-px w-8 bg-[#ff5a2b]/40" />
+                <span className="text-accent">05</span>
+                <span aria-hidden className="h-px w-8 bg-accent/40" />
                 <span className="text-[#8c8781]">Contact</span>
               </div>
 
@@ -106,7 +106,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
                 id="contact-title"
                 className="mt-5 max-w-xl font-display text-[clamp(2.6rem,6vw,4.4rem)] leading-[0.96] text-[#f4f1ea]"
               >
-                Have a problem worth <span className="italic text-[#ff5a2b]">solving</span>?
+                Have a problem worth <span className="italic text-accent">solving</span>?
               </h2>
 
               <p className="mt-5 max-w-md text-[13.5px] leading-relaxed text-[#8c8781]">
@@ -122,7 +122,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
                 </p>
                 <a
                   href={`mailto:${personal.email}`}
-                  className="group mt-2 inline-flex max-w-full items-center gap-2.5 border-b border-white/20 pb-1.5 font-display text-[clamp(1.3rem,3.2vw,2.1rem)] leading-tight text-[#f4f1ea] transition-colors duration-300 hover:border-[#ff5a2b] hover:text-[#ff5a2b]"
+                  className="group mt-2 inline-flex max-w-full items-center gap-2.5 border-b border-white/20 pb-1.5 font-display text-[clamp(1.3rem,3.2vw,2.1rem)] leading-tight text-[#f4f1ea] transition-colors duration-300 hover:border-accent hover:text-accent"
                 >
                   <span className="break-all">{personal.email}</span>
                   <ArrowUpRight
@@ -136,10 +136,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c9c4bc] transition-colors duration-300 hover:border-[#ff5a2b] hover:text-[#ff5a2b]"
+                    className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c9c4bc] transition-colors duration-300 hover:border-accent hover:text-accent"
                   >
                     {copied ? (
-                      <Check size={12} aria-hidden className="text-[#ff5a2b]" />
+                      <Check size={12} aria-hidden className="text-accent motion-safe:animate-[feedback-in_180ms_ease-out]" />
                     ) : (
                       <Copy size={12} aria-hidden />
                     )}
@@ -202,7 +202,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
                         <ArrowUpRight
                           size={12}
                           aria-hidden
-                          className="transition-colors group-hover:text-[#ff5a2b]"
+                          className="transition-colors group-hover:text-accent"
                         />
                       </span>
                     </a>
@@ -214,7 +214,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenContact })
             <a
               href={personal.cvPath}
               download
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8c8781] transition-colors hover:text-[#ff5a2b]"
+              className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#8c8781] transition-colors hover:text-accent"
             >
               <Download size={13} aria-hidden />
               Download CV (PDF)

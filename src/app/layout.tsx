@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: "%s | Andika Putra Perdana",
   },
   description:
-    "Informatics student at Universitas Gunadarma and a Data / AI Engineer. Experienced in MLOps, real-time fraud decisioning, recommendation systems, RAG, and analytics dashboards.",
+    personal.tagline,
   keywords: [
     "Andika Putra Perdana",
     "Data Engineer",
@@ -36,8 +36,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Andika Putra Perdana | Data & AI Engineer",
-    description:
-      "A portfolio of production machine learning systems, fraud decisioning, recommendation engines, and real-time AI pipelines.",
+    description: personal.tagline,
     url: "/",
     siteName: "Andika Putra Perdana Portfolio",
     locale: "en_US",
@@ -54,8 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Andika Putra Perdana | Data & AI Engineer",
-    description:
-      "A portfolio of production machine learning systems, fraud decisioning, recommendation engines, and real-time AI pipelines.",
+    description: personal.tagline,
     creator: "@andika_p_p",
     images: ["/assets/og-image.png"],
   },
@@ -82,7 +80,7 @@ const personJsonLd = {
   url: siteUrl,
   image: `${siteUrl}${personal.profileImage}`,
   sameAs: [personal.socials.github, personal.socials.linkedin, personal.socials.instagram],
-  alumniOf: {
+  affiliation: {
     "@type": "CollegeOrUniversity",
     name: education.institution,
   },
@@ -104,7 +102,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className="relative min-h-screen bg-[#08090b] font-sans text-[#a5a09a] antialiased selection:bg-[#ff5a2b] selection:text-[#08090b]">
+      <body className="relative min-h-screen bg-[#08090b] font-sans text-[#a5a09a] antialiased">
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_45%_at_50%_-10%,#151210_0%,#08090b_60%)]" />
           <div className="absolute inset-x-0 top-0 h-[520px] opacity-[0.35] [background-image:linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] [background-size:5rem_5rem] [mask-image:linear-gradient(to_bottom,#000_0%,transparent_100%)]" />

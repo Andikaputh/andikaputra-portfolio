@@ -54,7 +54,7 @@ export const Experience: React.FC = () => {
                 {label}
                 <span
                   aria-hidden
-                  className={`absolute inset-x-0 bottom-0 h-px origin-left bg-[#ff5a2b] transition-transform duration-300 ${
+                  className={`absolute inset-x-0 bottom-0 h-px origin-left bg-accent transition-transform duration-300 ${
                     active ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -64,7 +64,7 @@ export const Experience: React.FC = () => {
         </div>
       </SectionHeading>
 
-      <ol className="border-t border-white/10">
+      <ol key={filter} className="border-t border-white/10 motion-safe:animate-[filter-in_200ms_ease-out]">
         {filteredExperiences.map((item, index) => {
           const isCurrent = item.period.toLowerCase().includes("present");
 
@@ -76,7 +76,7 @@ export const Experience: React.FC = () => {
               className="group grid gap-4 border-b border-white/10 py-8 md:grid-cols-[190px_1fr] md:gap-10"
             >
               <div className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em]">
-                <p className={isCurrent ? "text-[#ff5a2b]" : "text-[#8c8781]"}>
+                <p className={isCurrent ? "text-accent" : "text-[#8c8781]"}>
                   {item.period}
                 </p>
                 {item.location && (
@@ -86,7 +86,7 @@ export const Experience: React.FC = () => {
                 )}
                 {isCurrent && (
                   <p className="mt-3 flex items-center gap-1.5 normal-case text-[#8c8781]">
-                    <span className="h-1 w-1 rounded-full bg-[#ff5a2b]" aria-hidden />
+                    <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
                     Ongoing
                   </p>
                 )}
@@ -97,7 +97,7 @@ export const Experience: React.FC = () => {
                   {item.title}
                 </h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed">
-                  <span className="text-[#ff5a2b]">{item.role}</span>
+                  <span className="text-accent">{item.role}</span>
                   <span aria-hidden className="mx-2 text-[#3a3731]">
                     /
                   </span>

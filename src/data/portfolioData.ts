@@ -25,9 +25,9 @@ export const PORTFOLIO_DATA = {
   personal: {
     name: "Andika Putra Perdana",
     tagline:
-      "I build machine learning systems that make it to production. Not just notebooks.",
+      "Informatics student building machine learning demos, data pipelines, and dashboards.",
     description:
-      "7th-semester Informatics student at Universitas Gunadarma and a Data & AI Engineer. Experienced in public-sector data analysis at Diskominfo Depok, clinical ML research (SiPEKA, 99.34% accuracy), industry capstones (SignBank AI), and production systems spanning fraud decisioning, recommendation, and vector search.",
+      "I study Informatics at Universitas Gunadarma. At Diskominfo Depok, I work with public statistics and Tableau. My projects include SiPEKA, an antenatal screening research prototype; SignBank, a computer vision capstone; and public demos for fraud decisioning, recommendations, and document search.",
     location: "Jakarta, Indonesia",
     email: "andikaputh1@gmail.com",
     socials: {
@@ -41,8 +41,8 @@ export const PORTFOLIO_DATA = {
   },
 
   metrics: [
-    { label: "Best Model Accuracy", value: "99.34%", sub: "SiPEKA test accuracy (XGBoost)" },
-    { label: "Usability Validation", value: "85 SUS", sub: "Grade A / Excellent" },
+    { label: "SiPEKA holdout accuracy", value: "99.34%", sub: "Agreement with research labels" },
+    { label: "Usability Validation", value: "85 SUS", sub: "Earlier prototype evaluation" },
     { label: "Documented Projects", value: "9 Projects", sub: "API, dashboard & web app" },
   ],
 
@@ -146,11 +146,12 @@ export const PORTFOLIO_DATA = {
       type: "technical",
       title: "Data Science & AI Capstone Team Lead",
       role: "Team Leader & AI Engineer",
-      company: "Asah Bootcamp by Dicoding",
+      company: "Asah led by Dicoding, supported by GoTo",
       period: "Oct 2026 - Present",
       location: "Remote",
       highlights: [
-        "Led a cross-functional team in designing and building data analytics and AI-based systems for local MSMEs."
+        "Joined the Next-Gen AI learning path in August 2026 and began leading the capstone team when it formed in October.",
+        "Coordinate a cross-functional team building data and AI tools for a local small business."
       ],
       skills: ["Team Leadership", "Data Analytics", "AI System Design"]
     },
@@ -212,15 +213,15 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
-      title: "SiPEKA: Early Preeclampsia Risk Prediction",
+      title: "SiPEKA: Antenatal Screening Research Prototype",
       category: "Academic & Machine Learning",
       tag: "UNDERGRADUATE THESIS",
-      desc: "An XGBoost + SMOTE preeclampsia risk prediction web app with 99.34% accuracy and 0.9993 AUC. Includes clinical safety-override rules, automatic MAP/BMI calculation, and print-ready medical reports. Validated with an SUS score of 85 (Excellent).",
+      desc: "Built an XGBoost web prototype that reproduces a study-defined antenatal screening rule. The evaluation measures agreement with those labels, not clinical diagnosis or prediction of preeclampsia.",
       tech: ["Python", "Flask", "XGBoost", "SMOTE", "Scikit-Learn"],
-      cover: { label: "CLINICAL ML · XGBOOST", icon: "brain" },
+      cover: { label: "Antenatal screening research", icon: "brain" },
       codeUrl: "https://github.com/Andikaputh/sipeka",
       deployUrl: "https://sipeka.onrender.com/",
-      metrics: "Accuracy: 99.34% | SUS: 85 (Excellent)",
+      metrics: "Research holdout: 99.34% accuracy · 0.9991 ROC AUC",
       featured: true,
       context: "Undergraduate Thesis: Universitas Gunadarma"
     },
@@ -246,7 +247,7 @@ export const PORTFOLIO_DATA = {
       cover: { label: "HYBRID RANKING · ILP", icon: "layers" },
       codeUrl: "https://github.com/Andikaputh/production-recommendation-system",
       deployUrl: "https://production-recommendation-system.onrender.com/",
-      metrics: "97.5% budget feasibility · 100% constraint coverage · 78 ms p95",
+      metrics: "Synthetic benchmark: NDCG@10 0.0709 vs. 0.0520 popularity baseline",
       featured: true,
       context: "Live demo · synthetic retail data",
     },
@@ -259,7 +260,7 @@ export const PORTFOLIO_DATA = {
       cover: { label: "FRAUD DECISIONING · SSE", icon: "activity" },
       codeUrl: "https://github.com/Andikaputh/fraud-detection-engine",
       deployUrl: "https://sentinel-fraud-ops.onrender.com/",
-      metrics: "ROC-AUC 0.9801 · 15 policy rules · live SSE feed",
+      metrics: "Synthetic holdout: 0.9801 ROC AUC",
       featured: true,
       context: "Synthetic demo for Meridian Pay",
     },

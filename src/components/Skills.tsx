@@ -28,8 +28,8 @@ export const Skills: React.FC = () => {
             className="grid gap-5 border-b border-white/10 py-8 md:grid-cols-[220px_1fr] md:gap-10"
           >
             <div>
-              <p className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#ff5a2b]">
-                <span className="h-1 w-1 rounded-full bg-[#ff5a2b]" aria-hidden />
+              <p className="flex items-center gap-2 font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
+                <span className="h-1 w-1 rounded-full bg-accent" aria-hidden />
                 {skillBox.badge}
               </p>
               <h3 className="mt-2 font-display text-[21px] leading-tight text-[#f4f1ea]">
@@ -54,7 +54,7 @@ export const Skills: React.FC = () => {
                           <Icon
                             size={14}
                             aria-hidden
-                            className="text-[#8c8781] transition-colors duration-300 group-hover:text-[#ff5a2b]"
+                            className="text-[#8c8781] transition-colors duration-300 group-hover:text-accent"
                           />
                           <span>{item.name}</span>
                         </li>

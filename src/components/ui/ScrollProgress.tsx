@@ -23,7 +23,7 @@ export const ScrollProgress: React.FC = () => {
   return (
     <div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-px bg-white/5">
       <div
-        className="h-full origin-left bg-[#ff5a2b]"
+        className="h-full origin-left bg-accent"
         style={{ transform: `scaleX(${progress})` }}
       />
     </div>

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { motion, useInView, useMotionValue, useSpring } from "framer-motion";
+import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
-const LAYERS = [
-  { z: 0, nodes: [ { x: "26%", y: "34%" }, { x: "68%", y: "28%" }, { x: "48%", y: "64%" } ] },
-  { z: 72, nodes: [ { x: "34%", y: "46%" }, { x: "72%", y: "58%" } ] },
-  { z: 144, nodes: [ { x: "50%", y: "42%" } ] },
-];
+const SLICES = [-1, 0, 1];
+const SIDES = [0, 1, 2, 3];
+const CAP_TILES = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 
 const LEGEND = [
   { label: "Serving", detail: "FastAPI · Docker" },
@@ -14,83 +15,101 @@ const LEGEND = [
   { label: "Data", detail: "Batch · Stream" },
 ];
 
-/**
- * Diagram pipeline isometrik 3D (murni CSS 3D).
- * Berfungsi sebagai "objek" hero: responsif terhadap kursor, ringan, tanpa library.
- */
+const HOME = { pitch: -24, yaw: 0 };
+const spring = { stiffness: 190, damping: 28 };
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+
 export const PipelineScene: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const angle = useRef(HOME);
+  const visible = useInView(ref, { amount: 0.25 });
+  const reducedMotion = useReducedMotion();
+  const [dragging, setDragging] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const pitch = useMotionValue(HOME.pitch);
+  const yaw = useMotionValue(HOME.yaw);
+  const rotateX = useSpring(pitch, spring);
+  const rotateY = useSpring(yaw, spring);
 
-  const handleMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType === "touch" || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x, y });
+  const setView = (next = angle.current, jump = reducedMotion) => {
+    if (jump) {
+      pitch.jump(next.pitch);
+      yaw.jump(next.yaw);
+      rotateX.jump(next.pitch);
+      rotateY.jump(next.yaw);
+    } else {
+      pitch.set(next.pitch);
+      yaw.set(next.yaw);
+    }
+  };
+  const turn = (delta: number) => {
+    angle.current = { ...angle.current, yaw: angle.current.yaw + delta };
+    setView();
   };
 
+  const controls = "grid size-11 place-items-center rounded-md border border-white/10 text-[#c9c4bc] transition-colors hover:border-white/30 hover:text-[#f4f1ea]";
+
   return (
-    <div className="select-none">
-      <div
-        ref={ref}
-        onPointerMove={handleMove}
-        onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-        className="relative flex h-[340px] items-center justify-center [perspective:1300px] sm:h-[400px]"
-        aria-hidden
-      >
-        <div className="absolute h-[260px] w-[260px] rounded-full bg-[#ff5a2b]/10 blur-[90px]" />
-
-        <div className="animate-[scene-float_9s_ease-in-out_infinite]">
-          <div
-            className="relative h-[220px] w-[220px] transition-transform duration-300 ease-out [transform-style:preserve-3d] sm:h-[240px] sm:w-[240px]"
-            style={{
-              transform: `rotateX(${54 + tilt.y * 6}deg) rotateZ(${-38 + tilt.x * 8}deg)`,
-            }}
-          >
-            {LAYERS.map((layer) => (
-              <div
-                key={layer.z}
-                className="absolute inset-0 border border-white/15 bg-[#ff5a2b]/[0.012] shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-                style={{ transform: `translateZ(${layer.z}px)` }}
-              >
-                <div
-                  className="absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,#ffffff0d_1px,transparent_1px),linear-gradient(to_bottom,#ffffff0d_1px,transparent_1px)] [background-size:22px_22px]"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff5a2b]/50 to-transparent"
-                />
-                {layer.nodes.map((node, index) => (
-                  <span
-                    key={index}
-                    className="absolute h-1.5 w-1.5 rounded-full bg-[#ff5a2b] shadow-[0_0_12px_rgba(255,90,43,0.9)]"
-                    style={{ left: node.x, top: node.y }}
-                  />
-                ))}
-              </div>
-            ))}
-
-            {/* Konektor vertikal antar layer */}
-            {[
-              { x: "26%", y: "34%" },
-              { x: "68%", y: "28%" },
-              { x: "48%", y: "64%" },
-            ].map((link, index) => (
-              <div key={index} className="absolute" style={{ left: link.x, top: link.y }}>
-                <div className="absolute bottom-0 left-0 h-[144px] w-px origin-bottom bg-gradient-to-t from-[#ff5a2b]/80 to-[#ff5a2b]/5 [transform:rotateX(90deg)]" />
-              </div>
-            ))}
-
-            {/* Paket data yang bergerak */}
-            <div className="absolute inset-0" style={{ transform: "translateZ(145px)" }}>
-              <span className="absolute left-1/2 top-[42%] h-1 w-1 rounded-full bg-[#ff8a5c] shadow-[0_0_8px_#ff5a2b] animate-[packet_4.5s_linear_infinite]" />
+    <div ref={ref} className="select-none" data-scene>
+      <div className="cube-scene relative flex h-[300px] items-center justify-center [perspective:1300px] sm:h-[400px]" aria-hidden>
+        <motion.div
+          className="relative grid size-[min(100%,18rem)] touch-[pan-y_pinch-zoom] place-items-center [transform-style:preserve-3d] sm:size-[20rem]"
+          style={{ cursor: dragging ? "grabbing" : "grab" }}
+          data-scene-drag
+          onPointerMove={(event) => {
+            if (event.pointerType !== "mouse" || event.buttons || reducedMotion) return;
+            const rect = event.currentTarget.getBoundingClientRect();
+            setView({ ...angle.current, pitch: angle.current.pitch + ((event.clientY - rect.top) / rect.height - 0.5) * 12, yaw: angle.current.yaw + ((event.clientX - rect.left) / rect.width - 0.5) * 16 });
+          }}
+          onPointerLeave={() => { if (!dragging) setView(); }}
+          onPanStart={() => setDragging(true)}
+          onPan={(event, { delta, offset }) => {
+            if (event.pointerType === "touch" && Math.abs(offset.y) > Math.abs(offset.x)) return;
+            const pitchDelta = event.pointerType === "touch" ? 0 : delta.y;
+            angle.current = { ...angle.current, pitch: clamp(angle.current.pitch - pitchDelta * 0.35, -75, 70), yaw: angle.current.yaw + delta.x * 0.45 };
+            setView();
+          }}
+          onPanEnd={() => setDragging(false)}
+        >
+          <motion.div data-scene-object className="scene-cube pointer-events-none relative [transform-style:preserve-3d]" style={{ rotateX, rotateY }}>
+            <div
+              data-cube-orbit
+              className="cube-orbit absolute inset-0 [transform-style:preserve-3d]"
+              style={{ animationPlayState: visible && !paused && !dragging ? "running" : "paused" }}
+            >
+              {SLICES.map((slice) => (
+                <div key={slice} className="cube-slice absolute inset-x-0 top-1/2 [transform-style:preserve-3d]" style={{ transform: `translateY(calc(${slice} * var(--cube-step) - var(--cube-slab) / 2))` }}>
+                  <div data-cube-slice className="cube-layer absolute inset-0 [transform-style:preserve-3d]" data-turn={slice === 0 ? undefined : slice}>
+                    {SIDES.map((side) => (
+                      <div key={side} className="cube-face cube-side" style={{ transform: `rotateY(${side * 90}deg) translateZ(var(--cube-radius))` }}>
+                        {SLICES.map((tile) => (
+                          <span key={tile} className="cube-tile" data-lit={tile === (side + slice + 4) % 3 - 1 && (side + slice) % 2 === 0 ? "" : undefined} />
+                        ))}
+                      </div>
+                    ))}
+                    {[-1, 1].map((face) => {
+                      const outside = face === -slice;
+                      return (
+                        <div key={face} className="cube-face cube-cap" data-cap={outside ? (face === 1 ? "top" : "bottom") : undefined} style={{ transform: `translateY(-50%) rotateX(${face * 90}deg) translateZ(calc(var(--cube-slab) / 2))` }}>
+                          {outside && CAP_TILES.map((tile) => <span key={tile} className="cube-tile" data-lit={tile === 4 ? "" : undefined} />)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
             </div>
+          </motion.div>
+        </motion.div>
+      </div>
 
-            {/* Penanda sudut */}
-            <span className="absolute -left-px -top-px h-2 w-2 border-l border-t border-[#ff5a2b]/70 [transform:translateZ(144px)]" />
-            <span className="absolute -bottom-px -right-px h-2 w-2 border-b border-r border-white/30" />
-          </div>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs text-[#a5a09a]">Drag to rotate</p>
+        <div role="group" aria-label="3D scene controls" className="flex gap-1">
+          <button type="button" className={controls} aria-label="Rotate left" onClick={() => turn(-18)}><ChevronLeft size={16} aria-hidden /></button>
+          <button type="button" className={controls} aria-label="Rotate right" onClick={() => turn(18)}><ChevronRight size={16} aria-hidden /></button>
+          <button type="button" className={controls} aria-label="Reset view" onClick={() => { angle.current = HOME; setView(); }}><RotateCcw size={15} aria-hidden /></button>
+          <button type="button" className={`${controls} motion-reduce:hidden`} aria-label={paused ? "Play cube motion" : "Pause cube motion"} title={paused ? "Play cube motion" : "Pause cube motion"} onClick={() => setPaused((value) => !value)}>{paused ? <Play size={15} aria-hidden /> : <Pause size={15} aria-hidden />}</button>
         </div>
       </div>
 
@@ -99,7 +118,7 @@ export const PipelineScene: React.FC = () => {
           <li key={item.label} className="space-y-1">
             <span className="flex items-center gap-1.5 text-[#f4f1ea]">
               <span
-                className="h-1 w-1 rounded-full bg-[#ff5a2b]"
+                className="h-1 w-1 rounded-full bg-accent"
                 style={{ opacity: 1 - index * 0.28 }}
               />
               {item.label}

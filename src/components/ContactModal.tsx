@@ -18,7 +18,7 @@ const EMPTY_FORM = {
 };
 
 const inputClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm text-[#f4f1ea] placeholder:text-[#8c8781] transition-colors focus:border-[#ff5a2b] focus:outline-none";
+  "w-full rounded-none border border-white/10 bg-white/[0.02] px-3.5 py-2.5 text-sm text-[#f4f1ea] placeholder:text-[#8c8781] transition-colors focus:border-accent-highlight focus:outline-none";
 
 export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) => {
   const { personal } = PORTFOLIO_DATA;
@@ -65,8 +65,6 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
     }, 50);
     return () => window.clearTimeout(timer);
   }, [isOpen, success]);
-
-  if (!isOpen) return null;
 
   const handleClose = () => {
     if (loading) return;
@@ -134,7 +132,10 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#050505]/85 p-4 backdrop-blur-sm"
+      className="contact-overlay fixed inset-0 z-[100] items-center justify-center bg-[#050505]/85 p-4 backdrop-blur-sm"
+      data-open={isOpen || undefined}
+      inert={!isOpen}
+      style={{ display: isOpen ? "flex" : "none" }}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) handleClose();
       }}
@@ -146,11 +147,11 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         aria-labelledby="contact-modal-title"
         tabIndex={-1}
         onKeyDown={handleKeyDown}
-        className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-sm border border-white/10 bg-[#0b0a09] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.8)] md:p-8"
+        className="contact-panel relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-sm border border-white/10 bg-[#0b0a09] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.8)] md:p-8"
       >
         <span
           aria-hidden
-          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff5a2b]/70 to-transparent"
+          className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"
         />
 
         <button
@@ -165,7 +166,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
         {!success ? (
           <>
             <div className="mb-6 pr-8">
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-[#ff5a2b]">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-accent">
                 Quick brief
               </span>
               <h2
@@ -267,14 +268,14 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               {error && (
                 <p
                   role="alert"
-                  className="flex items-start gap-2 border-l border-[#ff5a2b] bg-[#ff5a2b]/5 p-3 text-[11.5px] leading-relaxed text-[#e5b8a6]"
+                  className="flex items-start gap-2 border-l border-accent bg-accent/5 p-3 text-[11.5px] leading-relaxed text-accent"
                 >
                   <AlertCircle size={14} aria-hidden className="mt-0.5 flex-shrink-0" />
                   <span>
                     {error}{" "}
                     <a
                       href={`mailto:${personal.email}`}
-                      className="underline decoration-[#ff5a2b]/40 underline-offset-2 hover:text-[#ff5a2b]"
+                      className="underline decoration-accent/40 underline-offset-2 hover:text-accent"
                     >
                       {personal.email}
                     </a>
@@ -285,7 +286,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f4f1ea] py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#08090b] transition-colors hover:bg-[#ff5a2b] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#f4f1ea] py-3 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-[#08090b] transition-colors enabled:hover:bg-accent disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span>{loading ? "Sending..." : "Send message"}</span>
                 <Send size={13} aria-hidden />
@@ -294,7 +295,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
           </>
         ) : (
           <div className="space-y-3 py-8 text-center">
-            <CheckCircle2 size={40} aria-hidden className="mx-auto text-[#ff5a2b]" />
+            <CheckCircle2 size={40} aria-hidden className="mx-auto text-accent" />
             <h2
               id="contact-modal-title"
               className="font-display text-[26px] text-[#f4f1ea]"
@@ -307,7 +308,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose }) =
             <button
               type="button"
               onClick={handleClose}
-              className="mt-4 cursor-pointer rounded-full border border-white/15 px-6 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c9c4bc] transition-colors hover:border-[#ff5a2b] hover:text-[#ff5a2b]"
+              className="mt-4 cursor-pointer rounded-full border border-white/15 px-6 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#c9c4bc] transition-colors hover:border-accent hover:text-accent"
             >
               Close
             </button>

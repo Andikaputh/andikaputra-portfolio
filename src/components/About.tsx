@@ -61,7 +61,7 @@ export const About: React.FC = () => {
               />
               <figcaption className="absolute inset-x-4 bottom-4 flex items-end justify-between gap-3 font-mono text-[9px] uppercase tracking-[0.16em]">
                 <span className="text-[#c9c4bc]">{personal.name}</span>
-                <span className="text-[#ff5a2b]">Data &amp; AI</span>
+                <span className="text-accent">Data &amp; AI</span>
               </figcaption>
             </div>
             <p className="mt-3 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.16em] text-[#8c8781]">

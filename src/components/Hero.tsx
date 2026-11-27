@@ -19,8 +19,8 @@ export const Hero: React.FC = () => {
             <div className="flex flex-col items-start gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.18em] sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3 sm:gap-y-2">
               <span className="flex items-center gap-2 text-[#f4f1ea]">
                 <span className="relative flex h-1.5 w-1.5" aria-hidden>
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#ff5a2b] opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#ff5a2b]" />
+                  <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping motion-safe:[animation-iteration-count:3]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
                 {personal.statusText}
               </span>
@@ -39,7 +39,7 @@ export const Hero: React.FC = () => {
               Andika
               <span className="block">
                 <span className="italic">Putra</span> Perdana
-                <span className="text-[#ff5a2b]">.</span>
+                <span className="text-accent">.</span>
               </span>
             </h1>
           </Reveal>
@@ -54,7 +54,7 @@ export const Hero: React.FC = () => {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a
                 href="#work"
-                className="group flex items-center gap-2 rounded-full bg-[#f4f1ea] px-5 py-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#08090b] transition-colors duration-300 hover:bg-[#ff5a2b]"
+                className="group flex items-center gap-2 rounded-full bg-[#f4f1ea] px-5 py-3 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#08090b] transition-colors duration-300 hover:bg-accent"
               >
                 View work
                 <ArrowDownRight
@@ -77,7 +77,7 @@ export const Hero: React.FC = () => {
               or email me at{" "}
               <a
                 href={`mailto:${personal.email}`}
-                className="text-[#8c8781] underline decoration-white/20 underline-offset-4 transition-colors hover:text-[#ff5a2b] hover:decoration-[#ff5a2b]/50"
+                className="text-[#8c8781] underline decoration-white/20 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/50"
               >
                 {personal.email}
               </a>
@@ -109,10 +109,10 @@ export const Hero: React.FC = () => {
         <Reveal delay={160} className="relative">
           <div className="mb-2 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.2em] text-[#8c8781]">
             <span className="flex items-center gap-2">
-              <span className="h-px w-5 bg-[#ff5a2b]/60" aria-hidden />
-              MLOps pipeline
+              <span className="h-px w-5 bg-accent/60" aria-hidden />
+              Cube study
             </span>
-            <span>Interactive / 3D</span>
+            <span>Interactive</span>
           </div>
           <PipelineScene />
         </Reveal>

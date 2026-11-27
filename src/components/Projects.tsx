@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { PORTFOLIO_DATA } from "@/data/portfolioData";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { SectionHeading } from "./SectionHeading";
 import { ProjectCover } from "./ProjectCover";
 import { Reveal } from "./ui/Reveal";
@@ -20,6 +22,7 @@ const FILTERS: { id: FilterId; label: string }[] = [
 export const Projects: React.FC = () => {
   const { projects } = PORTFOLIO_DATA;
   const [filter, setFilter] = useState<FilterId>("all");
+  const reducedMotion = useReducedMotion();
 
   const filteredProjects = useMemo(() => {
     return projects.filter((p) => {
@@ -48,7 +51,7 @@ export const Projects: React.FC = () => {
   }, [filter, projects]);
 
   const handlePointerMove = (event: React.PointerEvent<HTMLElement>) => {
-    if (event.pointerType !== "mouse") return;
+    if (event.pointerType !== "mouse" || reducedMotion) return;
     const el = event.currentTarget;
     const rect = el.getBoundingClientRect();
     const x = event.clientX - rect.left;
@@ -99,7 +102,7 @@ export const Projects: React.FC = () => {
                   {item.label}
                   <span
                     aria-hidden
-                    className={`absolute inset-x-0 bottom-0 h-px origin-left bg-[#ff5a2b] transition-transform duration-300 ${
+                    className={`absolute inset-x-0 bottom-0 h-px origin-left bg-accent transition-transform duration-300 ${
                       active ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
@@ -120,11 +123,13 @@ export const Projects: React.FC = () => {
           const isWide = project.featured && filter === "all";
 
           return (
-            <Reveal
+            <motion.div
               key={project.title}
-              delay={Math.min(position, 4) * 60}
+              layout={reducedMotion ? false : "position"}
+              transition={{ layout: { duration: 0.32, ease: [0.22, 1, 0.36, 1] } }}
               className={isWide ? "md:col-span-2" : ""}
             >
+            <Reveal delay={Math.min(position, 4) * 60} className="h-full">
               <article
                 onPointerMove={handlePointerMove}
                 onPointerLeave={handlePointerLeave}
@@ -137,7 +142,7 @@ export const Projects: React.FC = () => {
                   className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                   style={{
                     background:
-                      "radial-gradient(540px circle at var(--mx, 50%) var(--my, 50%), rgba(255,90,43,0.10), transparent 46%)",
+                      "radial-gradient(540px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 46%)",
                   }}
                 />
 
@@ -156,7 +161,7 @@ export const Projects: React.FC = () => {
                 <div className="relative z-10 flex flex-1 flex-col justify-between gap-6 p-5 sm:p-6">
                   <div>
                     <div className="flex items-start justify-between gap-4">
-                      <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-[#ff5a2b]">
+                      <p className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-accent">
                         {project.category}
                       </p>
                       <span className="font-mono text-[9.5px] text-[#8c8781]">{index}</span>
@@ -177,7 +182,7 @@ export const Projects: React.FC = () => {
                     </p>
 
                     {project.metrics && (
-                      <p className="mt-4 border-l border-[#ff5a2b]/50 pl-3 font-mono text-[10px] leading-relaxed text-[#c9c4bc]">
+                      <p className="mt-4 border-l border-accent/50 pl-3 font-mono text-[10px] leading-relaxed text-[#c9c4bc]">
                         {project.metrics}
                       </p>
                     )}
@@ -206,7 +211,7 @@ export const Projects: React.FC = () => {
                           href={project.codeUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-1.5 text-[#c9c4bc] transition-colors hover:text-[#ff5a2b]"
+                          className="flex items-center gap-1.5 text-[#c9c4bc] transition-colors hover:text-accent"
                         >
                           Code
                           <FaGithub size={12} aria-hidden />
@@ -220,7 +225,7 @@ export const Projects: React.FC = () => {
                           href={project.deployUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="flex items-center gap-1.5 text-[#c9c4bc] transition-colors hover:text-[#ff5a2b]"
+                          className="flex items-center gap-1.5 text-[#c9c4bc] transition-colors hover:text-accent"
                         >
                           Live demo
                           <ArrowUpRight size={12} aria-hidden />
@@ -231,12 +236,13 @@ export const Projects: React.FC = () => {
                     <ArrowUpRight
                       aria-hidden
                       size={16}
-                      className="shrink-0 text-[#403c36] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#ff5a2b]"
+                      className="shrink-0 text-[#403c36] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                     />
                   </div>
                 </div>
               </article>
             </Reveal>
+            </motion.div>
           );
         })}
       </div>

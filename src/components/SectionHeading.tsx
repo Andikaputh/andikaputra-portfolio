@@ -24,8 +24,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   return (
     <div className="mb-10 sm:mb-14">
       <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
-        <span className="text-[#ff5a2b]">{index}</span>
-        <span aria-hidden className="h-px w-8 bg-[#ff5a2b]/40" />
+        <span className="text-accent">{index}</span>
+        <span aria-hidden className="h-px w-8 bg-accent/40" />
         <span className="text-[#8c8781]">{kicker}</span>
       </div>
 

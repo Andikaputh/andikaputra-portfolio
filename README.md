@@ -64,12 +64,12 @@ src/
 ├── components/
 │   ├── BentoHeader.tsx      # Header sticky + monogram + scrollspy
 │   ├── BentoDock.tsx        # Dock navigasi (khusus mobile)
-│   ├── Hero.tsx             # Hero editorial + metrik
-│   ├── PipelineScene.tsx    # Scene 3D CSS (layer pipeline + parallax pointer)
-│   ├── TechMarquee.tsx      # Marquee tech stack, pause saat hover
+│   ├── Hero.tsx             # Hero editorial, CTA, dan metrik
+│   ├── PipelineScene.tsx    # Objek CSS 3D, rotasi dan gesture dengan Framer Motion
+│   ├── TechMarquee.tsx      # Running text teknologi, dengan pause
 │   ├── About.tsx / Skills.tsx / Experience.tsx
-│   ├── Projects.tsx         # Filter + kartu spotlight/tilt
-│   ├── ProjectCover.tsx     # Cover blueprint generatif per proyek
+│   ├── Projects.tsx         # Filter dan hover spotlight/tilt
+│   ├── ProjectCover.tsx     # Cover blueprint proyek
 │   ├── ContactSection.tsx   # CTA, email, tombol salin, sosial
 │   ├── ContactModal.tsx     # Dialog aksesibel (focus trap, Esc, scroll lock)
 │   ├── SectionHeading.tsx
@@ -91,11 +91,17 @@ tidak bergantung pada akses ke Google Fonts:
 
 ## Efek & interaksi
 
-- Scene pipeline isometrik 3D murni CSS dengan parallax mengikuti pointer.
-- Kartu proyek memakai spotlight radial + tilt halus (maks. ±2,4°) saat hover.
+- Objek hero dapat diputar dengan mouse, sentuhan, atau tombol keyboard. Framer Motion menghaluskan rotasi; reduced motion tetap mengizinkan rotasi langsung.
+- Kubus 3D berputar pelan, dengan lapisan luar yang sesekali memutar seperempat putaran. Ikon pause menjeda geraknya; autoplay berhenti saat kubus keluar layar atau reduced motion aktif.
+- Running text dapat dijeda lewat ikonnya dan menjadi daftar statis ketika reduced motion aktif.
+- Saat filter proyek berubah, Framer Motion menggeser kartu yang tetap tampil tanpa menskalakan teks. Reduced motion memindahkannya langsung.
 - Reveal section memakai CSS scroll-driven animation (`animation-timeline: view()`),
   sehingga konten tetap terlihat tanpa JavaScript.
-- Marquee tech stack berhenti saat hover; scroll progress bar di atas.
+- Progress membaca ditampilkan di bar tipis di atas halaman.
+
+### Smoke test Playwright
+
+Jalankan `npm run start -- --hostname 127.0.0.1 --port 3127` setelah build. Dengan Playwright dan browser Chromium tersedia, jalankan `node scripts/portfolio-smoke.cjs`. `PORTFOLIO_URL` mengganti alamat, `PLAYWRIGHT_CHANNEL` memilih browser seperti `msedge`, dan `PORTFOLIO_SHOTS` menyimpan screenshot ke folder yang dipilih.
 - Semua animasi dinonaktifkan otomatis pada `prefers-reduced-motion: reduce`.
 - Tidak ada overflow horizontal pada viewport 390 px maupun 1440 px.
 
