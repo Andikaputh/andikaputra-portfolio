@@ -27,7 +27,7 @@ export const PORTFOLIO_DATA = {
     tagline:
       "Informatics student building machine learning demos, data pipelines, and dashboards.",
     description:
-      "I study Informatics at Universitas Gunadarma. At Diskominfo Depok, I work with public statistics and Tableau. My projects include SiPEKA, an antenatal screening research prototype; SignBank, a computer vision capstone; and public demos for fraud decisioning, recommendations, and document search.",
+      "I study Informatics at Universitas Gunadarma. During my internship at Diskominfo Depok, I worked with public statistics and Tableau. My projects include SiPEKA, an antenatal screening research prototype; SignBank, a computer vision capstone; and public demos for fraud decisioning, recommendations, and document search.",
     location: "Jakarta, Indonesia",
     email: "andikaputh1@gmail.com",
     socials: {
@@ -132,7 +132,7 @@ export const PORTFOLIO_DATA = {
       title: "Data Analyst Intern",
       role: "Data Analyst Intern",
       company: "Department of Communication and Information Technology (Diskominfo), Depok City",
-      period: "Sep 2026 - Present",
+      period: "Sep 2026 - Oct 2026",
       location: "Depok, West Java · On-site",
       highlights: [
         "Contributed to the management, processing, and analysis of sectoral statistical data for the City of Depok to support effective public information delivery.",
